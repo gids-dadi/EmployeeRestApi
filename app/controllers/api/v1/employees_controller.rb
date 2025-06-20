@@ -3,7 +3,7 @@ class Api::V1::EmployeesController < ApplicationController
 
  def index
   @employees = Employee.includes(:department, :country)
-  render json: @employees, status: :ok
+  render json: @employees, each_serializer: Api::V1::EmployeeSerializer, status: :ok
  end
 
 
@@ -52,7 +52,7 @@ def employee_params
     :haspassport,
     :department_id,
     :country_id,
-    :hiredate,
+    :hireddate,
     :salary
   )
 end

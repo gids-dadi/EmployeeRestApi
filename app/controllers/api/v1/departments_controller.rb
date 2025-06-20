@@ -3,7 +3,7 @@ class Api::V1::DepartmentsController < ApplicationController
 
   def index
     @departments = Department.all
-    render json: @departments, status: :ok
+    render json: @departments, each_serializer: Api::V1::DepartmentSerializer,  status: :ok
   end
 
   def create

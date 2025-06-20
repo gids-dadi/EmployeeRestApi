@@ -3,7 +3,7 @@ class Api::V1::CountriesController < ApplicationController
 
   def index
     @countries = Country.all
-    render json: @countries, status: :ok
+    render json: @countries, each_serializer: Api::V1::CountrySerializer, status: :ok
   end
 
   def create
