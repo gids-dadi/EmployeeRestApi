@@ -9,11 +9,11 @@ default: &default
 
 development:
   <<: *default
-  database: employeesApi-development
+  database: employeesRestApi-development
 
 test:
   <<: *default
-  database: employeesApi-test       
+  database: employeesRestApi-test       
 
 production:
   <<: *default
